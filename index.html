@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>guess the word emma</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f8d7e8;
+      background-image:
+        radial-gradient(#ffffff 1px, transparent 1px),
+        radial-gradient(#ff9ac8 1px, transparent 1px);
+      background-size: 25px 25px;
+      background-position: 0 0, 12px 12px;
+      font-family: "Times New Roman", Georgia, serif;
+      color: #5a2146;
+    }
+
+    .page {
+      width: 720px;
+      max-width: calc(100% - 64px);
+      margin: 40px auto;
+      border: 4px double #b84f82;
+      background: #fff5fb;
+      box-shadow: 8px 8px 0px #d98bb2;
+      padding: 18px;
+    }
+
+    .top-bar {
+      background: #b84f82;
+      color: white;
+      padding: 8px;
+      text-align: center;
+      font-size: 18px;
+      letter-spacing: 2px;
+      border: 2px solid #7d2d58;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 42px;
+      color: #8b2f63;
+      text-shadow: 2px 2px #ffd6ea;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 18px;
+      font-style: italic;
+      color: #7d2d58;
+      margin-bottom: 25px;
+    }
+
+    .divider {
+      text-align: center;
+      color: #b84f82;
+      font-size: 24px;
+      margin: 15px 0;
+    }
+
+    .hint-box {
+      width: 85%;
+      margin: 15px auto;
+      padding: 18px;
+      background: #ffe6f2;
+      border: 2px dashed #b84f82;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .hint {
+      display: none;
+    }
+
+    .hint.visible {
+      display: block;
+      animation: appear 0.6s ease;
+    }
+
+    .hint-area {
+      text-align: center;
+    }
+
+    .hint-counter {
+      font-size: 14px;
+      font-style: italic;
+      color: #7d2d58;
+      margin-top: 10px;
+    }
+
+    .quiz-area {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    input {
+      width: 300px;
+      max-width: 85%;
+      padding: 8px;
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 18px;
+      background: #fffafc;
+      border: 2px inset #d98bb2;
+      color: #5a2146;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 7px 18px;
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 17px;
+      background: #ffd6ea;
+      color: #5a2146;
+      border: 3px outset #d98bb2;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ffc3df;
+    }
+
+    button:active {
+      border: 3px inset #d98bb2;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .result {
+      margin-top: 22px;
+      min-height: 35px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .success {
+      color: #8b2f63;
+    }
+
+    .wrong {
+      color: #9c315f;
+    }
+
+    .poem {
+      display: none;
+      width: 85%;
+      margin: 30px auto 0;
+      padding: 25px;
+      box-sizing: border-box;
+      background: #fffafc;
+      border: 3px double #b84f82;
+      font-size: 19px;
+      line-height: 1.7;
+      white-space: pre-line;
+      text-align: left;
+      box-shadow: 5px 5px 0px #f0a6c8;
+      animation: appear 1.5s ease;
+    }
+
+    .poem-title {
+      text-align: center;
+      font-size: 24px;
+      color: #8b2f63;
+      margin-bottom: 15px;
+      font-style: italic;
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 14px;
+      color: #7d2d58;
+    }
+
+    .blink {
+      animation: blink 1.2s infinite;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.25; }
+      100% { opacity: 1; }
+    }
+
+    .floating-heart {
+      position: fixed;
+      color: #b84f82;
+      font-size: 20px;
+      animation: floatUp 7s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(105vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page">
+
+    <div class="top-bar">
+      welcome to my word game emma
+    </div>
+
+    <h1>guess the word emma</h1>
+
+    <p class="subtitle">
+      are u ready? u have 4 hints to help u guess the word
+      and theres a little surprise if u get it right
+    </p>
+
+    <div class="divider">
+      ✧･ﾟ: *✧･ﾟ:*  *:･ﾟ✧*:･ﾟ✧
+    </div>
+
+    <div class="hint-area">
+
+      <button id="hintButton" onclick="revealHint()">
+        ♡ get a hint ♡
+      </button>
+
+      <p class="hint-counter" id="hintCounter">
+        4 hints remaining
+      </p>
+
+    </div>
+
+    <div class="hint-box" id="hintBox" style="display:none;">
+
+      <p class="hint">
+        <b>hint 1:</b> something about u that makes my day better
+      </p>
+
+      <p class="hint">
+        <b>hint 2:</b> one of the cutest things about u
+      </p>
+
+      <p class="hint">
+        <b>hint 3:</b> something u do when ur happy or laughing
+      </p>
+
+      <p class="hint">
+        <b>hint 4:</b> its on ur face and has 5 letters and starts with <b>s :)</b>
+      </p>
+
+    </div>
+
+    <div class="quiz-area">
+
+      <p class="blink">type your guess</p>
+
+      <input
+        type="text"
+        id="guess"
+        placeholder="your answer..."
+        autocomplete="off"
+      >
+
+      <br>
+
+      <button onclick="checkAnswer()">submit</button>
+
+      <div class="result" id="result"></div>
+
+    </div>
+
+    <div class="poem" id="poem">
+      <div class="poem-title">Dear emma,</div>
+There is a certain warmth in your smile,
+one that puts the morning sun to shame,
+as though the heavens lent you their light
+and never thought to ask for it again.
+
+And perhaps it is the little things,
+the sweetness in your manner,
+the playful innocence of your words,
+the way you make ordinary moments
+feel worthy of remembering.
+
+You carry a kind of happiness
+that asks for nothing in return,
+yet somehow leaves everything
+a little brighter than it was before.
+
+I find myself fond of your peculiarities,
+the silly things you say,
+the smallest expressions of excitement,
+and all those little fragments of you
+that make you so effortlessly endearing.
+
+If flowers could envy anything,
+I imagine they would envy your smile,
+for even beneath the most beautiful sunlight,
+they could never bloom quite like you.
+
+And if the world ever grows dim,
+I hope you never forget
+that something as simple as your smile
+could make someone wish
+the moment would last forever.
+    </div>
+
+    <div class="divider">
+      ♡ ♡ ♡
+    </div>
+
+    <div class="footer">
+      u have infinite tries dw!
+    </div>
+
+  </div>
+
+  <script>
+    let revealedHints = 0;
+    let solved = false;
+
+    function revealHint() {
+      const hints = document.querySelectorAll(".hint");
+      const counter = document.getElementById("hintCounter");
+      const button = document.getElementById("hintButton");
+      const hintBox = document.getElementById("hintBox");
+
+      if (revealedHints < hints.length && !solved) {
+
+        hintBox.style.display = "block";
+
+        hints[revealedHints].classList.add("visible");
+
+        revealedHints++;
+
+        const remaining = hints.length - revealedHints;
+
+        counter.textContent = remaining === 1
+          ? "1 hint remaining"
+          : remaining + " hints remaining";
+
+        if (remaining === 0) {
+          button.disabled = true;
+          button.textContent = "no more hints!";
+          counter.textContent = "now u have to guess!";
+        }
+      }
+    }
+
+    function checkAnswer() {
+
+      if (solved) return;
+
+      const input = document.getElementById("guess");
+      const guess = input.value.trim().toLowerCase();
+      const result = document.getElementById("result");
+      const poem = document.getElementById("poem");
+
+      if (guess === "smile") {
+
+        solved = true;
+
+        result.textContent = "good job emma ♡";
+        result.className = "result success";
+
+        poem.style.display = "block";
+
+        document.getElementById("hintButton").disabled = true;
+
+        document.getElementById("hintButton").textContent =
+          "you figured it out!";
+
+        document.getElementById("hintCounter").textContent =
+          "a little something for u below ♡";
+
+        input.disabled = true;
+
+        for (let i = 0; i < 30; i++) {
+          setTimeout(createHeart, i * 80);
+        }
+
+        setTimeout(() => {
+          poem.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        }, 400);
+
+      } else if (guess === "") {
+
+        result.textContent = "u have to type something first";
+        result.className = "result wrong";
+
+      } else {
+
+        result.textContent = "nuh uh try again";
+        result.className = "result wrong";
+
+      }
+    }
+
+    document.getElementById("guess").addEventListener(
+      "keydown", function(event) {
+        if (event.key === "Enter") {
+          checkAnswer();
+        }
+      }
+    );
+
+    function createHeart() {
+
+      const heart = document.createElement("div");
+
+      heart.className = "floating-heart";
+      heart.textContent = "♥";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.top = "0";
+
+      heart.style.animationDuration =
+        Math.random() * 4 + 5 + "s";
+
+      heart.style.fontSize =
+        Math.random() * 18 + 14 + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }
+
+    setInterval(createHeart, 700);
+  </script>
+
+</body>
+</html>
